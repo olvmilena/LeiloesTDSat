@@ -1,5 +1,6 @@
 
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /*
@@ -136,17 +137,38 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
+        String id = id_produto_venda.getText().trim();
         
-        ProdutosDAO produtosdao = new ProdutosDAO();
+        if(id.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Informe o ID do produto que deseja vender!");
+            return;
+        }
         
-        //produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();
+        try {
+            int idProduto = Integer.parseInt(id);
+            
+            ProdutosDAO produtosdao = new ProdutosDAO();
+            
+            boolean sucesso = produtosdao.venderProduto(idProduto);
+            
+            if(sucesso) {
+                JOptionPane.showMessageDialog(this, "Produto vendido com sucesso");
+                id_produto_venda.setText("");
+                listarProdutos();
+                
+            } else {
+                JOptionPane.showMessageDialog(this, "Nao foi possivel vender o produto. Verifique o id informado.");
+            }
+            
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Digite um ID valido!");
+        }
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
-        //vendasVIEW vendas = new vendasVIEW(); 
-        //vendas.setVisible(true);
+        vendasVIEW tela = new vendasVIEW(); 
+        tela.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnVendasActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
