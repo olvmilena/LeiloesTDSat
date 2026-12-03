@@ -22,9 +22,10 @@ public class conectaDAO {
         
         try {
         
-            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/uc11?useSSL=false",
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/uc11?allowPublicKeyRetrieval=true&useSSL=false",
                                                 "root",
-                                                "***REMOVIDA***");
+                                                "***REMOVIDA***"); 
+                                              
             
             
         } catch (SQLException erro){
